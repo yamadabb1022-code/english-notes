@@ -273,4 +273,14 @@
   function sync() { b.hidden = window.scrollY < 400; }
   window.addEventListener('scroll', sync, { passive: true });
   sync();
+  /* ---------------- 和文英訳: ボタンで回答例と解説を開閉 ---------------- */
+  document.querySelectorAll('.tr-item .tr-btn').forEach((b) => {
+    const ans = b.nextElementSibling;
+    b.addEventListener('click', () => {
+      const open = ans.hidden;
+      ans.hidden = !open;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? '回答例と解説を隠す' : '回答例と解説を表示';
+    });
+  });
 })();

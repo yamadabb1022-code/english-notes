@@ -1209,7 +1209,10 @@
           try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
           showProg();
         });
-        li.prepend(cb);
+        const hit = document.createElement('label'); // 押せる範囲を 44px にする（DESIGN.md）
+        hit.className = 'done-hit';
+        hit.appendChild(cb);
+        li.prepend(hit);
       });
       showProg();
     })();
